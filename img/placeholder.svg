@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="placeholder-title">
+  <title id="placeholder-title">雙北寵物運動公園實景圖片預留佔位圖</title>
+  <defs>
+    <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBF1EC" />
+      <stop offset="100%" stop-color="#DCE8DF" />
+    </linearGradient>
+    <linearGradient id="hill-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A5D6A7" />
+      <stop offset="100%" stop-color="#81C784" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky-grad)" />
+  <circle cx="660" cy="96" r="42" fill="#FFF8E1" />
+  <circle cx="660" cy="96" r="28" fill="#FFE082" />
+  <path d="M0 320 Q 180 245 380 295 T 800 270 L 800 450 L 0 450 Z" fill="url(#hill-grad)" opacity="0.65" />
+  <path d="M0 355 Q 240 310 500 350 T 800 330 L 800 450 L 0 450 Z" fill="#66BB6A" opacity="0.55" />
+  <g fill="#2E7D32" opacity="0.2">
+    <rect x="60" y="325" width="680" height="6" rx="3" />
+    <rect x="95" y="295" width="8" height="46" rx="4" />
+    <rect x="235" y="295" width="8" height="46" rx="4" />
+    <rect x="375" y="295" width="8" height="46" rx="4" />
+    <rect x="515" y="295" width="8" height="46" rx="4" />
+    <rect x="655" y="295" width="8" height="46" rx="4" />
+  </g>
+  <g transform="translate(400, 195)" fill="#2E7D32">
+    <circle cx="-38" cy="-26" r="14" opacity="0.85" />
+    <circle cx="-12" cy="-42" r="14" opacity="0.85" />
+    <circle cx="16" cy="-42" r="14" opacity="0.85" />
+    <circle cx="42" cy="-26" r="14" opacity="0.85" />
+    <path d="M-28 8 C-28 -14 28 -14 28 8 C28 24 14 32 0 32 C-14 32 -28 24 -28 8 Z" opacity="0.9" />
+  </g>
+  <rect x="240" y="254" width="320" height="42" rx="21" fill="#FFFFFF" opacity="0.92" />
+  <text x="400" y="281" text-anchor="middle" font-family="'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif" font-size="18" font-weight="600" fill="#1B5E20">
+    雙北寵物運動公園｜實景照片預留中
+  </text>
+</svg>

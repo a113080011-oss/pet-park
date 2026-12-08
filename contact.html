@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聯絡方式與勘誤通報｜雙北寵物運動公園</title>
+  <meta name="description" content="通報雙北寵物運動公園拆除、施工封閉、設施故障或導航錯誤，並瀏覽 24 小時過期機制與公益聯絡常見問題。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="主導覽列">
+      <a href="./index.html" class="navbar__brand">
+        <span class="navbar__logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="6.5" cy="8.5" r="2.2" />
+            <circle cx="10.2" cy="5.5" r="2.2" />
+            <circle cx="14.2" cy="5.5" r="2.2" />
+            <circle cx="17.8" cy="8.5" r="2.2" />
+            <path d="M12 10.5c-3.2 0-5.5 2.4-5.5 5.1 0 2 1.6 3.4 3.5 3.4 1 0 1.4-.4 2-.4s1 .4 2 .4c1.9 0 3.5-1.4 3.5-3.4 0-2.7-2.3-5.1-5.5-5.1z" />
+          </svg>
+        </span>
+        <span class="navbar__title">雙北寵物運動公園</span>
+      </a>
+
+      <button
+        type="button"
+        class="navbar__toggle"
+        aria-label="開啟主選單"
+        aria-expanded="false"
+        aria-controls="primary-nav-menu"
+      >
+        <span class="navbar__toggle-bar" aria-hidden="true"></span>
+        <span class="navbar__toggle-bar" aria-hidden="true"></span>
+        <span class="navbar__toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <div id="primary-nav-menu" class="navbar__menu">
+        <ul class="navbar__list">
+          <li class="navbar__item">
+            <a href="./index.html" class="navbar__link">首頁查詢</a>
+          </li>
+          <li class="navbar__item">
+            <a href="./services.html" class="navbar__link">公園攻略</a>
+          </li>
+          <li class="navbar__item">
+            <a href="./team.html" class="navbar__link">專業團隊</a>
+          </li>
+          <li class="navbar__item">
+            <a href="./contact.html" class="navbar__link navbar__link--active active" aria-current="page">聯絡方式</a>
+          </li>
+        </ul>
+
+        <div class="navbar__actions">
+          <a href="./contact.html" class="btn-pill btn-pill--outline">勘誤通報</a>
+          <a href="./index.html#park-board" class="btn-pill btn-pill--accent">回報現場</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="contact-hero-title">
+      <div class="container">
+        <div class="page-hero__box">
+          <span class="section-eyebrow">雙向除錯機制</span>
+          <h1 id="contact-hero-title" class="page-hero__title">公園勘誤、拆除與新增公園通報</h1>
+          <p class="page-hero__desc">您的一則通報，就能幫下一位雙北飼主少走一趟冤枉路。我們承諾於收到通報後 3 個工作天內完成核實並更新網站資訊。</p>
+          <div class="stat-pills">
+            <span class="stat-pill">3 個工作天內核實更新</span>
+            <span class="stat-pill">免登入即可送出通報</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section contact-form-section" aria-labelledby="form-section-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="form-section-title" class="section-title">填寫現場勘誤通報單</h2>
+          <p class="section-subtitle">請盡量提供水門位置、圍欄現況或公告日期，方便編輯小組快速查證。</p>
+        </div>
+
+        <div class="form-card">
+          <form id="issue-report-form" class="issue-form" novalidate>
+            <div class="form-field">
+              <label for="park-name" class="form-label">公園名稱<span class="form-required" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="park-name"
+                name="parkName"
+                class="form-control"
+                placeholder="例如：迎風狗運動公園 或 新發現的具圍欄公園名稱"
+                required
+                aria-describedby="error-park-name"
+              >
+              <span id="error-park-name" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="issue-type" class="form-label">通報類型<span class="form-required" aria-hidden="true">*</span></label>
+              <select
+                id="issue-type"
+                name="issueType"
+                class="form-control"
+                required
+                aria-describedby="error-issue-type"
+              >
+                <option value="">請選擇通報類型</option>
+                <option value="場地已拆除">場地已拆除</option>
+                <option value="臨時施工封閉">臨時施工封閉</option>
+                <option value="設施故障［水源或圍欄］">設施故障［水源或圍欄］</option>
+                <option value="水門導航錯誤">水門導航錯誤</option>
+                <option value="新增遺漏公園">新增遺漏公園</option>
+              </select>
+              <span id="error-issue-type" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="issue-detail" class="form-label">現場狀況說明<span class="form-required" aria-hidden="true">*</span></label>
+              <textarea
+                id="issue-detail"
+                name="issueDetail"
+                class="form-control"
+                placeholder="請簡述現場看到的情況，例如：小型犬區圍欄門鎖損壞、水門目前整修改道、草皮施工預計封閉至月底等"
+                required
+                aria-describedby="error-issue-detail"
+              ></textarea>
+              <span id="error-issue-detail" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email" class="form-label">聯絡 Email（選填，僅供補充詢問或回覆結果）</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="contactEmail"
+                class="form-control"
+                placeholder="name@example.com"
+                aria-describedby="error-contact-email"
+              >
+              <span id="error-contact-email" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-pill btn-pill--accent">送出勘誤通報</button>
+            </div>
+          </form>
+
+          <div id="form-success" class="form-success" role="status" aria-live="polite" hidden>
+            <h3 class="form-success__title">✓ 已收到您的回報！</h3>
+            <p class="form-success__desc">感謝您協助守護雙北寵物運動公園資訊準確性，志工編輯團隊將於 3 個工作天內完成核實並更新站上內容。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="page-section faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">平台使用說明</span>
+          <h2 id="faq-title" class="section-title">常見問題（FAQ）</h2>
+          <p class="section-subtitle">點擊問題標題即可展開完整解答。</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1">
+                <span>Q1：現場回報的狀態多久會自動過期？天氣與草地回報規則有何不同？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">&#9662;</span>
+              </button>
+            </h3>
+            <div id="faq-panel-1" class="faq-panel" hidden>
+              <p>所有現場回報（草地乾濕、夜間照明、狗口密度、開放狀態）在送出滿 24 小時後皆會自動過期並清除，避免前幾天的舊狀況誤導今天的飼主。其中「天氣狀況」具有即時覆蓋機制，只要有新天氣回報送出就會立刻覆蓋舊天氣，且同樣會在 24 小時無新回報後自動過期歸零。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+                <span>Q2：平台如何避免收錄已經拆除或長期封閉的公園？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">&#9662;</span>
+              </button>
+            </h3>
+            <div id="faq-panel-2" class="faq-panel" hidden>
+              <p>我們執行固定週期查核：每月線上比對台北市與新北市動保處官方公告，每季安排實地探勘志工現場複查圍籬與設施，同時搭配本頁面的飼主勘誤通報，於 3 個工作天內核實下架已拆除或封閉的場地。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+                <span>Q3：為什麼部分大家常去遛狗的一般公園不在清單中？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">&#9662;</span>
+              </button>
+            </h3>
+            <div id="faq-panel-3" class="faq-panel" hidden>
+              <p>為了確保狗狗可安全放繩奔跑並保護怕生小型犬，本站嚴格採取「僅收錄具安全圍欄之正式寵物運動公園／狗活動區」標準。無圍欄的一般鄰里公園依規定必須全程繫繩，因此不列入放繩清單中。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+                <span>Q4：想成為雙北實地探勘志工或協助回報，該如何加入？</span>
+                <span class="faq-trigger__icon" aria-hidden="true">&#9662;</span>
+              </button>
+            </h3>
+            <div id="faq-panel-4" class="faq-panel" hidden>
+              <p>歡迎在首頁直接點擊「我要回報現場」分享即時草況，或來信 service@taipeipetpark.org 註明您常出沒的雙北行政區，我們將邀請您加入探勘志工 LINE 社群一同維護資訊。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section contact-banner" aria-labelledby="contact-banner-title">
+      <div class="container">
+        <div class="contact-banner__box">
+          <div>
+            <span class="section-eyebrow">公益聯絡管道</span>
+            <h2 id="contact-banner-title" class="section-title">與雙北志工團隊聯繫</h2>
+            <p class="section-subtitle">我們是非營利純資訊公益平台，不接受商業廣告置入，所有來信與通報皆由志工於 3 個工作天內協助處理。</p>
+          </div>
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-info-item__label">官方公益聯絡信箱</div>
+              <div class="contact-info-item__value">service@taipeipetpark.org</div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-item__label">志工回報社群</div>
+              <div class="contact-info-item__value">雙北寵物公園探勘志工 LINE 社群（籌備開放中）</div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-item__label">勘誤核實時效</div>
+              <div class="contact-info-item__value">收件後 3 個工作天內完成查證與更新</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-col__title">雙北寵物運動公園</h2>
+          <p class="footer-col__desc">專為台北市與新北市飼主打造的純資訊公益平台，僅收錄具安全圍欄的正式寵物運動公園，減少撲空與迷路風險。</p>
+          <span class="footer-col__meta">最新查核日期：<time datetime="2026-12-01">2026-12-01</time></span>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">網站導覽</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">首頁查詢</a></li>
+            <li><a href="./services.html">公園攻略</a></li>
+            <li><a href="./team.html">專業團隊</a></li>
+            <li><a href="./contact.html">聯絡方式</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">實用攻略捷徑</h2>
+          <ul class="footer-links">
+            <li><a href="./services.html#river-guide">河濱水門停車指南</a></li>
+            <li><a href="./services.html#directory">雙北 6 座公園清冊</a></li>
+            <li><a href="./services.html#checklist">新手安全入園檢核表</a></li>
+            <li><a href="./contact.html#faq">常見問題 FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">公益聯絡與核實</h2>
+          <p class="footer-col__desc">官方信箱：service@taipeipetpark.org</p>
+          <p class="footer-col__desc">勘誤與除役通報將於 3 個工作天內完成核實更新，共同守護毛孩安全草地。</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 雙北寵物運動公園公益資訊平台｜純原生靜態公益專案</span>
+        <span>資料來源：雙北動保處公開資料與志工實地複查</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

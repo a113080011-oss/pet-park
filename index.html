@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雙北寵物運動公園｜即時草況查詢與導航公益平台</title>
+  <meta name="description" content="雙北合法圍欄寵物運動公園公益統整平台：出發前 3 秒掌握行政區位置、草地乾濕、夜間照明、大小犬分區與水門停車一鍵導航。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="主導覽列">
+      <a href="./index.html" class="navbar__brand">
+        <span class="navbar__logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="6.5" cy="8.5" r="2.2" />
+            <circle cx="10.2" cy="5.5" r="2.2" />
+            <circle cx="14.2" cy="5.5" r="2.2" />
+            <circle cx="17.8" cy="8.5" r="2.2" />
+            <path d="M12 10.5c-3.2 0-5.5 2.4-5.5 5.1 0 2 1.6 3.4 3.5 3.4 1 0 1.4-.4 2-.4s1 .4 2 .4c1.9 0 3.5-1.4 3.5-3.4 0-2.7-2.3-5.1-5.5-5.1z" />
+          </svg>
+        </span>
+        <span class="navbar__title">雙北寵物運動公園</span>
+      </a>
+
+      <button
+        type="button"
+        class="navbar__toggle"
+        aria-label="開啟主選單"
+        aria-expanded="false"
+        aria-controls="primary-nav-menu"
+      >
+        <span class="navbar__toggle-bar" aria-hidden="true"></span>
+        <span class="navbar__toggle-bar" aria-hidden="true"></span>
+        <span class="navbar__toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <div id="primary-nav-menu" class="navbar__menu">
+        <ul class="navbar__list">
+          <li class="navbar__item">
+            <a href="./index.html" class="navbar__link navbar__link--active active" aria-current="page">首頁查詢</a>
+          </li>
+          <li class="navbar__item">
+            <a href="./services.html" class="navbar__link">公園攻略</a>
+          </li>
+          <li class="navbar__item">
+            <a href="./team.html" class="navbar__link">專業團隊</a>
+          </li>
+          <li class="navbar__item">
+            <a href="./contact.html" class="navbar__link">聯絡方式</a>
+          </li>
+        </ul>
+
+        <div class="navbar__actions">
+          <a href="./contact.html" class="btn-pill btn-pill--outline">勘誤通報</a>
+          <a href="./index.html#park-board" class="btn-pill btn-pill--accent">回報現場</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-filter" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-filter__box">
+          <div class="hero-filter__top">
+            <div>
+              <h1 id="hero-heading" class="hero-filter__heading">雙北圍欄寵物公園｜出發前 3 秒查草況</h1>
+              <p class="hero-filter__lead">只收錄具安全圍欄之正式場地，結合飼主 24 小時內現場即時回報與正確入口導航。</p>
+            </div>
+            <div class="verify-badge" aria-label="全站定期查核資訊">
+              <span class="verify-badge__label">定期查核</span>
+              <time class="verify-badge__date" datetime="2026-12-01">2026-12-01</time>
+            </div>
+          </div>
+
+          <div class="filter-bar" role="region" aria-label="多條件公園篩選器">
+            <div class="filter-bar__controls">
+              <label for="district-filter" class="sr-only">選擇行政區</label>
+              <select id="district-filter" class="filter-select" aria-label="篩選行政區">
+                <option value="all">全部行政區（雙北 6 座）</option>
+                <optgroup label="台北市">
+                  <option value="台北市松山區">台北市松山區</option>
+                  <option value="台北市中正區">台北市中正區</option>
+                  <option value="台北市文山區">台北市文山區</option>
+                </optgroup>
+                <optgroup label="新北市">
+                  <option value="新北市永和區">新北市永和區</option>
+                  <option value="新北市中和區">新北市中和區</option>
+                  <option value="新北市新店區">新北市新店區</option>
+                </optgroup>
+              </select>
+
+              <div class="filter-chips" role="group" aria-label="設施條件切換">
+                <button type="button" class="filter-chip" data-filter="zoned" aria-pressed="false">大小犬分區</button>
+                <button type="button" class="filter-chip" data-filter="water" aria-pressed="false">沖洗水源</button>
+                <button type="button" class="filter-chip" data-filter="parking" aria-pressed="false">附設停車場</button>
+                <button type="button" class="filter-chip" data-filter="lighting" aria-pressed="false">夜間照明</button>
+              </div>
+            </div>
+
+            <div class="filter-meta">
+              <span id="filter-status" class="filter-status" aria-live="polite">目前顯示 6 / 6 座公園</span>
+              <button type="button" id="filter-reset" class="filter-reset">重置條件</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="park-board" class="park-board" aria-labelledby="board-heading">
+      <div class="container">
+        <h2 id="board-heading" class="sr-only">雙北寵物運動公園即時狀態看板</h2>
+
+        <div id="park-grid" class="park-grid">
+          <article class="park-card">
+            <div class="park-card__header">
+              <div class="park-card__top-row">
+                <span class="park-card__district">台北市松山區</span>
+                <span class="park-card__updated">載入即時狀態中...</span>
+              </div>
+              <h3 class="park-card__title">迎風狗運動公園</h3>
+              <p class="park-card__address">台北市松山區莊敬里基隆河迎風河濱公園（近塔悠路 6 號水門）</p>
+            </div>
+            <div class="park-card__media">
+              <img src="./img/placeholder.svg" data-target-src="./img/park-yingfeng.jpg" alt="迎風狗運動公園雙層圍欄與寬闊草坪示意圖" loading="lazy">
+            </div>
+          </article>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-state__title">找不到同時符合所有條件的公園</p>
+          <p class="empty-state__desc">建議減少部分設施條件，或重置篩選查看雙北全部 6 座安全圍欄公園。</p>
+          <button type="button" id="empty-reset-btn" class="btn-pill btn-pill--primary">一鍵重置所有條件</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner" aria-labelledby="home-cta-title">
+      <div class="container">
+        <div class="cta-banner__box">
+          <div>
+            <h2 id="home-cta-title" class="cta-banner__title">發現公園施工封閉、圍欄損壞或水門導航有誤？</h2>
+            <p class="cta-banner__desc">歡迎立即通報勘誤，志工編輯團隊將於 3 個工作天內完成核實更新，幫助下一位飼主不白跑。</p>
+          </div>
+          <a href="./contact.html" class="btn-pill btn-pill--primary">前往勘誤通報</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside
+    id="report-modal"
+    class="report-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="report-modal-title"
+    hidden
+  >
+    <div class="report-modal__backdrop" data-modal-close></div>
+    <div class="report-modal__panel">
+      <div class="report-modal__header">
+        <div>
+          <h2 id="report-modal-title" class="report-modal__title">回報現場即時狀態</h2>
+          <p class="report-modal__subtitle">單手點擊各項現況即可更新（一般狀態保留 24 小時，天氣可即時覆蓋）</p>
+        </div>
+        <button type="button" class="report-modal__close" aria-label="關閉回報視窗" data-modal-close>&times;</button>
+      </div>
+
+      <form id="report-form" class="report-form" novalidate>
+        <input type="hidden" id="report-park-id" value="">
+
+        <div class="form-field">
+          <label for="modal-park-name" class="form-label">公園名稱<span class="form-required" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="modal-park-name"
+            name="parkName"
+            class="form-control"
+            placeholder="例如：迎風狗運動公園"
+            required
+            aria-describedby="error-modal-park-name"
+          >
+          <span id="error-modal-park-name" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="modal-report-type" class="form-label">通報類型<span class="form-required" aria-hidden="true">*</span></label>
+          <select
+            id="modal-report-type"
+            name="reportType"
+            class="form-control"
+            required
+            aria-describedby="error-modal-report-type"
+          >
+            <option value="">請選擇通報類型</option>
+            <option value="現場即時草況回報">現場即時草況回報</option>
+            <option value="設施維護或異常提醒">設施維護或異常提醒</option>
+            <option value="夜間照明或安全異動">夜間照明或安全異動</option>
+            <option value="園區暫時封閉通報">園區暫時封閉通報</option>
+          </select>
+          <span id="error-modal-report-type" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="modal-report-detail" class="form-label">現場情況說明<span class="form-required" aria-hidden="true">*</span></label>
+          <textarea
+            id="modal-report-detail"
+            name="reportDetail"
+            class="form-control form-control--compact"
+            placeholder="請簡述目前現場情況，例如：草地乾燥好跑、雙層門正常、目前有 5 隻狗狗互動中"
+            required
+            aria-describedby="error-modal-report-detail"
+          ></textarea>
+          <span id="error-modal-report-detail" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <fieldset class="report-fieldset" data-field="weather">
+          <legend>天氣狀況（選填，新回報即時覆蓋舊天氣）</legend>
+          <div class="option-chips">
+            <button type="button" class="option-chip" data-value="晴朗" data-tone="ok" aria-pressed="false">☀️ 晴朗</button>
+            <button type="button" class="option-chip" data-value="多雲涼爽" data-tone="warn" aria-pressed="false">⛅ 多雲涼爽</button>
+            <button type="button" class="option-chip" data-value="雨天" data-tone="alert" aria-pressed="false">🌧️ 雨天</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="report-fieldset" data-field="grass">
+          <legend>草地乾濕度（選填）</legend>
+          <div class="option-chips">
+            <button type="button" class="option-chip" data-value="草地乾燥" data-tone="ok" aria-pressed="false">🌿 草地乾燥</button>
+            <button type="button" class="option-chip" data-value="草地微濕" data-tone="warn" aria-pressed="false">💧 草地微濕</button>
+            <button type="button" class="option-chip" data-value="泥濘積水" data-tone="alert" aria-pressed="false">⚠️ 泥濘積水</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="report-fieldset" data-field="lighting">
+          <legend>夜間照明狀況（選填）</legend>
+          <div class="option-chips">
+            <button type="button" class="option-chip" data-value="有亮燈" data-tone="ok" aria-pressed="false">💡 有亮燈</button>
+            <button type="button" class="option-chip" data-value="部分路燈" data-tone="warn" aria-pressed="false">🔅 部分路燈</button>
+            <button type="button" class="option-chip" data-value="昏暗無燈" data-tone="alert" aria-pressed="false">🌑 昏暗無燈</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="report-fieldset" data-field="crowd">
+          <legend>現場狗口密度（選填）</legend>
+          <div class="option-chips">
+            <button type="button" class="option-chip" data-value="狗口少" data-tone="ok" aria-pressed="false">🐕 狗口少</button>
+            <button type="button" class="option-chip" data-value="狗口適中" data-tone="warn" aria-pressed="false">🐕‍🦺 狗口適中</button>
+            <button type="button" class="option-chip" data-value="現場擁擠" data-tone="alert" aria-pressed="false">🐾 現場擁擠</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="report-fieldset" data-field="openStatus">
+          <legend>園區開放狀態（選填）</legend>
+          <div class="option-chips">
+            <button type="button" class="option-chip" data-value="正常開放" data-tone="ok" aria-pressed="false">✅ 正常開放</button>
+            <button type="button" class="option-chip" data-value="部分維護" data-tone="warn" aria-pressed="false">🚧 部分維護</button>
+            <button type="button" class="option-chip" data-value="暫停開放" data-tone="alert" aria-pressed="false">⛔ 暫停開放</button>
+          </div>
+        </fieldset>
+
+        <div class="report-form__footer">
+          <button type="submit" class="btn-pill btn-pill--accent">確認送出回報</button>
+          <p class="report-form__note">免登入匿名回報，紀錄僅保存於本機瀏覽器並於 24 小時後自動過期歸零。</p>
+        </div>
+      </form>
+
+      <div id="modal-report-success" class="form-success" role="status" aria-live="polite" hidden>
+        <h3 class="form-success__title">✓ 已收到您的回報！</h3>
+        <p class="form-success__desc">感謝您分享第一手現場狀況，看板狀態已即時更新，幫助更多雙北飼主安心出發。</p>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-col__title">雙北寵物運動公園</h2>
+          <p class="footer-col__desc">專為台北市與新北市飼主打造的純資訊公益平台，僅收錄具安全圍欄的正式寵物運動公園，減少撲空與迷路風險。</p>
+          <span class="footer-col__meta">最新查核日期：<time datetime="2026-12-01">2026-12-01</time></span>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">網站導覽</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">首頁查詢</a></li>
+            <li><a href="./services.html">公園攻略</a></li>
+            <li><a href="./team.html">專業團隊</a></li>
+            <li><a href="./contact.html">聯絡方式</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">實用攻略捷徑</h2>
+          <ul class="footer-links">
+            <li><a href="./services.html#river-guide">河濱水門停車指南</a></li>
+            <li><a href="./services.html#directory">雙北 6 座公園清冊</a></li>
+            <li><a href="./services.html#checklist">新手安全入園檢核表</a></li>
+            <li><a href="./contact.html#faq">常見問題 FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">公益聯絡與核實</h2>
+          <p class="footer-col__desc">官方信箱：service@taipeipetpark.org</p>
+          <p class="footer-col__desc">勘誤與除役通報將於 3 個工作天內完成核實更新，共同守護毛孩安全草地。</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 雙北寵物運動公園公益資訊平台｜純原生靜態公益專案</span>
+        <span>資料來源：雙北動保處公開資料與志工實地複查</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
