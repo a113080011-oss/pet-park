@@ -506,6 +506,9 @@
         window.clearTimeout(toastTimerId);
       }
       homeToast.hidden = false;
+      if (homeToastCloseBtn && typeof homeToastCloseBtn.focus === 'function') {
+        homeToastCloseBtn.focus();
+      }
       toastTimerId = window.setTimeout(hideCenterToast, 4500);
     };
 
@@ -589,13 +592,18 @@
       renderParks();
     };
 
-    const closeReportModal = () => {
+    const closeReportModal = (restoreFocus = true) => {
       if (!modal) {
         return;
       }
       modal.hidden = true;
       document.body.style.overflow = '';
-      if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      if (
+        restoreFocus &&
+        lastFocusedTrigger &&
+        document.body.contains(lastFocusedTrigger) &&
+        typeof lastFocusedTrigger.focus === 'function'
+      ) {
         lastFocusedTrigger.focus();
       }
     };
@@ -749,7 +757,7 @@
         }
 
         reportForm.reset();
-        closeReportModal();
+        closeReportModal(false);
         showCenterToast();
       });
     }
