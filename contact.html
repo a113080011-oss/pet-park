@@ -89,15 +89,22 @@
           <form id="issue-report-form" class="issue-form" novalidate>
             <div class="form-field">
               <label for="park-name" class="form-label">公園名稱<span class="form-required" aria-hidden="true">*</span></label>
-              <input
-                type="text"
+              <select
                 id="park-name"
                 name="parkName"
                 class="form-control"
-                placeholder="例如：迎風狗運動公園 或 新發現的具圍欄公園名稱"
                 required
                 aria-describedby="error-park-name"
               >
+                <option value="">請選擇公園名稱</option>
+                <option value="迎風狗運動公園">迎風狗運動公園（台北市松山區）</option>
+                <option value="華山公園狗活動區">華山公園狗活動區（台北市中正區）</option>
+                <option value="萬興狗活動區">萬興狗活動區（台北市文山區）</option>
+                <option value="永和綠寶石寵物公園">永和綠寶石寵物公園（新北市永和區）</option>
+                <option value="中和四號公園遛狗區">中和四號公園遛狗區（新北市中和區）</option>
+                <option value="新店親情寵物公園">新店親情寵物公園（新北市新店區）</option>
+                <option value="其他／新增遺漏公園">其他／新增遺漏公園</option>
+              </select>
               <span id="error-park-name" class="field-error" aria-live="polite"></span>
             </div>
 

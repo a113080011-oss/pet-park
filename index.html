@@ -189,15 +189,14 @@
         </div>
 
         <div class="form-field">
-          <label for="modal-report-type" class="form-label">通報類型<span class="form-required" aria-hidden="true">*</span></label>
+          <label for="modal-report-type" class="form-label">通報類型（選填）</label>
           <select
             id="modal-report-type"
             name="reportType"
             class="form-control"
-            required
             aria-describedby="error-modal-report-type"
           >
-            <option value="">請選擇通報類型</option>
+            <option value="">請選擇通報類型（選填）</option>
             <option value="現場即時草況回報">現場即時草況回報</option>
             <option value="設施維護或異常提醒">設施維護或異常提醒</option>
             <option value="夜間照明或安全異動">夜間照明或安全異動</option>
@@ -207,13 +206,12 @@
         </div>
 
         <div class="form-field">
-          <label for="modal-report-detail" class="form-label">現場情況說明<span class="form-required" aria-hidden="true">*</span></label>
+          <label for="modal-report-detail" class="form-label">現場情況說明（選填）</label>
           <textarea
             id="modal-report-detail"
             name="reportDetail"
             class="form-control form-control--compact"
-            placeholder="請簡述目前現場情況，例如：草地乾燥好跑、雙層門正常、目前有 5 隻狗狗互動中"
-            required
+            placeholder="可自由補充現場情況，例如：草地乾燥好跑、雙層門正常、目前有 5 隻狗狗互動中"
             aria-describedby="error-modal-report-detail"
           ></textarea>
           <span id="error-modal-report-detail" class="field-error" aria-live="polite"></span>
@@ -269,11 +267,14 @@
           <p class="report-form__note">免登入匿名回報，紀錄僅保存於本機瀏覽器並於 24 小時後自動過期歸零。</p>
         </div>
       </form>
+    </div>
+  </aside>
 
-      <div id="modal-report-success" class="form-success" role="status" aria-live="polite" hidden>
-        <h3 class="form-success__title">✓ 已收到您的回報！</h3>
-        <p class="form-success__desc">感謝您分享第一手現場狀況，看板狀態已即時更新，幫助更多雙北飼主安心出發。</p>
-      </div>
+  <aside id="home-report-toast" class="center-toast" role="status" aria-live="polite" hidden>
+    <div class="center-toast__card">
+      <h2 class="center-toast__title">✓ 已收到您的回報！</h2>
+      <p class="center-toast__desc">感謝您分享第一手現場狀況，看板已同步更新並協助雙北飼主安心出發。</p>
+      <button type="button" id="home-toast-close" class="btn-pill btn-pill--primary center-toast__btn">知道了</button>
     </div>
   </aside>
 

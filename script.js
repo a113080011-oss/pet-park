@@ -478,10 +478,47 @@
     const modalParkNameInput = document.getElementById('modal-park-name');
     const modalReportTypeSelect = document.getElementById('modal-report-type');
     const modalReportDetailInput = document.getElementById('modal-report-detail');
-    const modalSuccessBox = document.getElementById('modal-report-success');
+    const homeToast = document.getElementById('home-report-toast');
+    const homeToastCloseBtn = document.getElementById('home-toast-close');
 
     if (!parkGrid || !districtSelect || !filterStatus) {
       return;
+    }
+
+    let toastTimerId = null;
+
+    const hideCenterToast = () => {
+      if (!homeToast) {
+        return;
+      }
+      homeToast.hidden = true;
+      if (toastTimerId) {
+        window.clearTimeout(toastTimerId);
+        toastTimerId = null;
+      }
+    };
+
+    const showCenterToast = () => {
+      if (!homeToast) {
+        return;
+      }
+      if (toastTimerId) {
+        window.clearTimeout(toastTimerId);
+      }
+      homeToast.hidden = false;
+      toastTimerId = window.setTimeout(hideCenterToast, 4500);
+    };
+
+    if (homeToastCloseBtn) {
+      homeToastCloseBtn.addEventListener('click', hideCenterToast);
+    }
+
+    if (homeToast) {
+      homeToast.addEventListener('click', (event) => {
+        if (event.target === homeToast) {
+          hideCenterToast();
+        }
+      });
     }
 
     const activeFilters = {
@@ -580,13 +617,8 @@
       if (modalReportDetailInput) {
         modalReportDetailInput.value = '';
       }
-      if (modalSuccessBox) {
-        modalSuccessBox.hidden = true;
-      }
       clearFormErrors([
-        { input: modalParkNameInput, errorId: 'error-modal-park-name' },
-        { input: modalReportTypeSelect, errorId: 'error-modal-report-type' },
-        { input: modalReportDetailInput, errorId: 'error-modal-report-detail' }
+        { input: modalParkNameInput, errorId: 'error-modal-park-name' }
       ]);
 
       const currentReports = loadAndPurgeReports()[park.id] || {};
@@ -642,8 +674,13 @@
       });
 
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !modal.hidden) {
-          closeReportModal();
+        if (event.key === 'Escape') {
+          if (!modal.hidden) {
+            closeReportModal();
+          }
+          if (homeToast && !homeToast.hidden) {
+            hideCenterToast();
+          }
         }
       });
 
@@ -666,25 +703,12 @@
 
       reportForm.addEventListener('submit', (event) => {
         event.preventDefault();
-        if (modalSuccessBox) {
-          modalSuccessBox.hidden = true;
-        }
 
         const isValid = validateFormRules([
           {
             input: modalParkNameInput,
             errorId: 'error-modal-park-name',
             requiredMessage: '請填寫公園名稱。'
-          },
-          {
-            input: modalReportTypeSelect,
-            errorId: 'error-modal-report-type',
-            requiredMessage: '請選擇一項通報類型。'
-          },
-          {
-            input: modalReportDetailInput,
-            errorId: 'error-modal-report-detail',
-            requiredMessage: '請簡述現場情況說明。'
           }
         ]);
 
@@ -724,12 +748,9 @@
           }
         }
 
-        const submittedParkName = modalParkNameInput ? modalParkNameInput.value.trim() : '';
         reportForm.reset();
-        if (modalParkNameInput && submittedParkName) {
-          modalParkNameInput.value = submittedParkName;
-        }
-        showSuccessBox(modalSuccessBox);
+        closeReportModal();
+        showCenterToast();
       });
     }
 
@@ -822,7 +843,7 @@
         {
           input: parkNameInput,
           errorId: 'error-park-name',
-          requiredMessage: '請填寫欲通報的公園名稱。'
+          requiredMessage: '請選擇欲通報的公園名稱。'
         },
         {
           input: issueTypeSelect,
